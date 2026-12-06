@@ -1,0 +1,8 @@
+{
+    "java.project.sourcePaths": [
+        "."
+    ],
+    "java.project.referencedLibraries": [
+        "c:\\Users\\dhyon\\.dev\\2025.2\\JAVA\\MySQL Driver\\mysql-connector-j-8.3.0.jar"
+    ]
+}

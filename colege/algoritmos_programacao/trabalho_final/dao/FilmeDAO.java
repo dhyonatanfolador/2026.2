@@ -96,8 +96,7 @@ public class FilmeDAO implements DAO<Filme> {
 		PreparedStatement stmt = null;
 
 		try {
-			stmt = con
-					.prepareStatement("UPDATE filme SET titulo = ?,genero = ?, sinopse = ?, duracao = ? WHERE id = ?");
+			stmt = con.prepareStatement("UPDATE filme SET titulo = ?,genero = ?, sinopse = ?, duracao = ? WHERE id = ?");
 			stmt.setString(1, t.getTitulo());
 			stmt.setString(2, t.getGenero());
 			stmt.setString(3, t.getSinopse());

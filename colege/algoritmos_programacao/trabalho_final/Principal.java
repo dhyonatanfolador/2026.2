@@ -1,6 +1,5 @@
 package colege.algoritmos_programacao.trabalho_final;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -133,6 +132,10 @@ public class Principal {
 			System.out.print("DIGITE O TITULO DO FILME: ");
 			String titulo = scan.nextLine();
 			filme3.setTitulo(titulo);
+
+			System.out.print("DIGITE A DURACAO DO FILME: ");
+			int duracao = scan.nextInt();
+			filme3.setDuracao(duracao);
 			filmedao3.updatebyID(filme3);
 
 			System.out.println("\n\n\n\n");
@@ -188,7 +191,8 @@ public class Principal {
 		} else {
 			ordenarPorTitulo(filmes);
 			for (Filme f : filmes) {
-				System.out.println(f.getId() + " - " + f.getTitulo()
+				System.out.println(f.getId() 
+						+ " - " + f.getTitulo()
 						+ " | " + f.getGenero()
 						+ " | " + f.getDuracao() + " min");
 			}
@@ -198,7 +202,9 @@ public class Principal {
 
 		System.out.println("===================================");
 		System.out.print("APERTE 'ENTER' PARA VOLTAR");
-		sc.nextLine();
+		@SuppressWarnings("unused")
+		String enter = sc.nextLine();
+		menu();
 	}
 
 	// ORDENACAO

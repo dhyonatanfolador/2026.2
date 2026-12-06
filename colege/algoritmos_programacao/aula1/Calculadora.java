@@ -1,3 +1,5 @@
+package colege.algoritmos_programacao.aula1;
+
 import java.util.Scanner;
 
 public class Calculadora {

@@ -1,0 +1,105 @@
+{
+    // Use o IntelliSense para saber mais sobre os atributos possíveis.
+    // Focalizar para exibir as descrições dos atributos existentes.
+    // Para obter mais informações, acesse: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "Calculadora",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula1.Calculadora",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "atividade1",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula2.atividade1",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "bubbleSort",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula2.bubbleSort",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "ordenacao",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula2.ordenacao",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula3.atividade_tpe.Main",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "Main(1)",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula4.pokemon_app.Main",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "Main(2)",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula5.encapsulamento.Main",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "Main(3)",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula5.trabalho_algoritimos.Main",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "Quarteto",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula6.quarteto_fantastico.Quarteto",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "FolhaPagamento",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula7.sistema_pagamentos.FolhaPagamento",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "QuartetoFantastico",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula8.quarteto_fantastico.QuartetoFantastico",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "Main(4)",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.aula9.Main",
+            "projectName": "2026.2_6caf7994"
+        },
+        {
+            "type": "java",
+            "name": "Principal",
+            "request": "launch",
+            "mainClass": "colege.algoritmos_programacao.trabalho_final.Principal",
+            "projectName": "2026.2_6caf7994"
+        }
+    ]
+}
