@@ -1,12 +1,14 @@
 package colege.algoritmos_programacao.trabalho_final.model;
 
+// Classe que representa um filme, com os mesmos dados da tabela do banco
+// encapsulamento: Os atributos são privados e só mexemos neles pelo get e set
+
 public class Filme {
 	
 	private int id;
 	private String titulo;
 	private String genero;
-	private String sinopse;
-	private int duracao;
+	private int duracao; // em minutos
 	
 	public int getId() {
 		return id;
@@ -25,12 +27,6 @@ public class Filme {
 	}
 	public void setGenero(String genero) {
 		this.genero = genero;
-	}
-	public String getSinopse() {
-		return sinopse;
-	}
-	public void setSinopse(String sinopse) {
-		this.sinopse = sinopse;
 	}
 	public int getDuracao() {
 		return duracao;

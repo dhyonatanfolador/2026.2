@@ -11,15 +11,22 @@ import java.util.Optional;
 import colege.algoritmos_programacao.trabalho_final.connection.ConnectionFactory;
 import colege.algoritmos_programacao.trabalho_final.model.Filme;
 
+// Aqui ficam os comandos SQL que mexem na tabela filme
+// Feito com ajuda de IA, pelo mesmo motivo do MySQL.
+
+// FilmeDAO implementa a interface DAO<Filme>, ou seja, escreve o código
+// de cada método que a interface prometeu (por isso os @Override)
 public class FilmeDAO implements DAO<Filme> {
 
 	private Connection con = null;
 
+	// Quando cria um FilmeDAO, já abre a conexão
 	public FilmeDAO() {
 		con = ConnectionFactory.getConnection();
 	}
 
-	public Optional<Filme> getbyID(long id) {//ok
+	// Procura um filme pelo ID
+	public Optional<Filme> getbyID(long id) {
 		Filme filme = null;
 
 		try {
@@ -27,6 +34,7 @@ public class FilmeDAO implements DAO<Filme> {
 			PreparedStatement stmt = con.prepareStatement(sql);
 			ResultSet rs = stmt.executeQuery();
 
+			// Se achou, passa os dados da linha pra um objeto Filme
 			if (rs.next()) {
 				filme = new Filme();
 				filme.setId(rs.getInt("id"));
@@ -41,43 +49,52 @@ public class FilmeDAO implements DAO<Filme> {
 			ConnectionFactory.closeConnection(con);
 		}
 
+		// Se não achou nada, volta vazio
 		return Optional.ofNullable(filme);
 	}
 
+	// Pega todos os filmes da tabela e devolve numa lista
 	@Override
 	public List<Filme> getAll() {
-		List<Filme> filmes = new ArrayList<>();
 		try {
+
+			List<Filme> filmes =  new ArrayList<Filme>();
+
 			PreparedStatement ps = con.prepareStatement("select * from filme");
 			ResultSet rs = ps.executeQuery();
 
+			// Cada linha do banco vira um Filme na lista
 			while (rs.next()) {
 				Filme f = new Filme();
 				f.setId(rs.getInt("id"));
 				f.setTitulo(rs.getString("titulo"));
-				f.setSinopse(rs.getString("sinopse"));
 				f.setGenero(rs.getString("genero"));
 				f.setDuracao(rs.getInt("duracao"));
+
 				filmes.add(f);
 			}
+
+			return filmes;
+
 		} catch (SQLException ex) {
 			System.err.println("Erro " + ex);
+			return null;
 		} finally {
 			ConnectionFactory.closeConnection(con);
 		}
-		return filmes;
 	}
 
+	// Salva um filme novo
 	@Override
-	public boolean save(Filme t) { //ok
+	public boolean save(Filme t) {
 		PreparedStatement stmt = null;
 
 		try {
-			stmt = con.prepareStatement("INSERT INTO filme (titulo,genero,sinopse,duracao) VALUES (?,?,?,?)");
+			// Cada '?'' e adicionado nas linhas de baixo, na ordem que aparecem
+			stmt = con.prepareStatement("INSERT INTO filme (titulo,genero,duracao) VALUES (?,?,?)");
 			stmt.setString(1, t.getTitulo());
 			stmt.setString(2, t.getGenero());
-			stmt.setString(3, t.getSinopse());
-			stmt.setInt(4, t.getDuracao());
+			stmt.setInt(3, t.getDuracao());
 
 			stmt.executeUpdate();
 
@@ -91,17 +108,17 @@ public class FilmeDAO implements DAO<Filme> {
 		}
 	}
 
+	// Muda os dados do filme que tem o ID
 	@Override
-	public boolean updatebyID(Filme t) {//ok
+	public boolean updatebyID(Filme t) {
 		PreparedStatement stmt = null;
 
 		try {
-			stmt = con.prepareStatement("UPDATE filme SET titulo = ?,genero = ?, sinopse = ?, duracao = ? WHERE id = ?");
+			stmt = con.prepareStatement("UPDATE filme SET titulo = ?,genero = ?, duracao = ? WHERE id = ?");
 			stmt.setString(1, t.getTitulo());
 			stmt.setString(2, t.getGenero());
-			stmt.setString(3, t.getSinopse());
-			stmt.setInt(4, t.getDuracao());
-			stmt.setInt(5, t.getId());
+			stmt.setInt(3, t.getDuracao());
+			stmt.setInt(4, t.getId());
 
 			stmt.executeUpdate();
 			return true;
@@ -115,8 +132,9 @@ public class FilmeDAO implements DAO<Filme> {
 		}
 	}
 
+	// Apaga o filme que tem aquele ID
 	@Override
-	public boolean deletebyID(Filme t) { //ok
+	public boolean deletebyID(Filme t) {
 		PreparedStatement stmt = null;
 
 		try {

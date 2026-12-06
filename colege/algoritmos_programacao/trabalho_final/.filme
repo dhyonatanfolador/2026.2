@@ -1,0 +1,18 @@
+/* Script de criacao da tabela no MySQL*/
+
+CREATE TABLE filme (
+    id      INT          NOT NULL AUTO_INCREMENT,
+    titulo  VARCHAR(50)  NOT NULL,
+    genero  VARCHAR(50)  NULL,
+    duracao INT          NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+
+INSERT INTO filme (titulo, genero, duracao) VALUES
+    ('Matrix', 'Ficcao', 136),
+    ('O Poderoso Chefao', 'Drama', 175),
+    ('Toy Story', 'Animacao', 81),
+    ('Interestelar', 'Ficcao', 169);
+
+SELECT * FROM filme;
+
